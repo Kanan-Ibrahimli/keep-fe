@@ -1,7 +1,22 @@
 import './App.css';
+import { Route, Routes } from 'react-router-dom';
+
+import { ROUTES } from './constants/routes';
+import Registration from './pages/Registration';
+import Login from './pages/Login';
+import Home from './pages/Home';
+import Layout from './components/Layout';
 
 function App() {
-  return <h1>Welcome</h1>;
+  return (
+    <Routes>
+      <Route path={ROUTES.HOME} element={<Layout />}>
+        <Route index element={<Home />} />
+      </Route>
+      <Route path={ROUTES.REGISTER} element={<Registration />} />
+      <Route path={ROUTES.LOGIN} element={<Login />} />
+    </Routes>
+  );
 }
 
 export default App;
