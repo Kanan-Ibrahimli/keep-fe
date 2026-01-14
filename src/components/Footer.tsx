@@ -5,7 +5,7 @@ export const Footer = () => {
     <Container
       component="footer"
       maxWidth="lg"
-      sx={{ py: 3, px: 2, mt: 'auto' }}
+      sx={{ py: 3, px: 2 }}
     >
       <Typography variant="body2" color="text.secondary">
         &copy; {new Date().getFullYear()} Keep-FE Project. All rights reserved.

@@ -7,7 +7,7 @@ import { Footer } from './Footer';
 function Layout() {
   return (
     <Stack
-      sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}
+      sx={{ minHeight: '100vh' }}
     >
       <Header />
 

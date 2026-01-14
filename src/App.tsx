@@ -6,8 +6,6 @@ import Home from './pages/Home';
 import Layout from './components/Layout';
 import { ROUTES } from './constants/routes';
 
-import './App.css';
-
 function App() {
   return (
     <Routes>
