@@ -1,11 +1,10 @@
-import './App.css';
 import { Route, Routes } from 'react-router-dom';
 
-import { ROUTES } from './constants/routes';
 import Registration from './pages/Registration';
 import Login from './pages/Login';
 import Home from './pages/Home';
 import Layout from './components/Layout';
+import { ROUTES } from './constants/routes';
 
 function App() {
   return (
