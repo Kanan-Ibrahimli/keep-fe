@@ -1,15 +1,17 @@
-import { Box } from '@mui/system';
-import { useThemeMode } from '../theme/ThemeProvider';
-import { Button } from '@mui/material';
+import { ThemeToggleButton } from './Button/ThemeToggleButton';
+import { AppBar, Container, Toolbar, Typography } from '@mui/material';
 
 export const Header = () => {
-  const { mode, toggleMode } = useThemeMode();
-
   return (
-    <Box style={{ marginBottom: 200 }}>
-      <Button variant="contained" onClick={toggleMode}>
-        Switch to {mode === true ? 'dark' : 'light'}
-      </Button>
-    </Box>
+    <AppBar position="static">
+      <Container maxWidth="lg">
+        <Toolbar sx={{ display: 'flex', justifyContent: 'space-between' }}>
+          <Typography variant="h6" sx={{ fontWeight: 'bold' }}>
+            KEEP-FE
+          </Typography>
+          <ThemeToggleButton />
+        </Toolbar>
+      </Container>
+    </AppBar>
   );
 };

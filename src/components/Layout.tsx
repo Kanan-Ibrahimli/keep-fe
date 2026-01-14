@@ -2,16 +2,21 @@ import { Outlet } from 'react-router-dom';
 
 import { Header } from './Header';
 import { Footer } from './Footer';
+import { Container, Stack } from '@mui/system';
 
 function Layout() {
   return (
-    <div style={{ padding: 20 }}>
+    <Stack
+      sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}
+    >
       <Header />
 
-      <Outlet />
+      <Container component="main" sx={{ flex: 1, py: 4 }} maxWidth="lg">
+        <Outlet />
+      </Container>
 
       <Footer />
-    </div>
+    </Stack>
   );
 }
 
