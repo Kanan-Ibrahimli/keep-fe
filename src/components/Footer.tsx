@@ -1,6 +1,3 @@
-
 export const Footer = () => {
-  return (
-    <div>Footer</div>
-  )
-}
+  return <div style={{ marginTop: 200 }}>Footer</div>;
+};

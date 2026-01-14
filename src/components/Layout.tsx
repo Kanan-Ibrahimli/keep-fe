@@ -5,7 +5,7 @@ import { Footer } from './Footer';
 
 function Layout() {
   return (
-    <div >
+    <div style={{ padding: 20 }}>
       <Header />
 
       <Outlet />
