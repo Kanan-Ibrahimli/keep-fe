@@ -1,5 +1,4 @@
-import { Typography } from '@mui/material';
-import { Container } from '@mui/system';
+import { Typography, Container } from '@mui/material';
 
 export const Footer = () => {
   return (
@@ -8,7 +7,7 @@ export const Footer = () => {
       maxWidth="lg"
       sx={{ py: 3, px: 2, mt: 'auto' }}
     >
-      <Typography variant="body2" color="text.secondary" >
+      <Typography variant="body2" color="text.secondary">
         &copy; {new Date().getFullYear()} Keep-FE Project. All rights reserved.
       </Typography>
     </Container>

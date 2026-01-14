@@ -8,9 +8,7 @@ export const ThemeToggleButton = () => {
   if (!mode) return null;
 
   return (
-    <IconButton
-      onClick={() => setMode(mode === 'light' ? 'dark' : 'light')}
-    >
+    <IconButton onClick={() => setMode(mode === 'light' ? 'dark' : 'light')}>
       {mode === 'light' ? <DarkModeIcon /> : <LightModeIcon />}
     </IconButton>
   );

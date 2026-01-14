@@ -1,6 +1,5 @@
-import { ThemeProvider } from '@mui/material/styles';
+import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { CssBaseline } from '@mui/material';
-import { createTheme } from '@mui/material/styles';
 
 const theme = createTheme({
   cssVariables: {

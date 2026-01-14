@@ -1,8 +1,8 @@
 import { Outlet } from 'react-router-dom';
+import { Container, Stack } from '@mui/material';
 
 import { Header } from './Header';
 import { Footer } from './Footer';
-import { Container, Stack } from '@mui/system';
 
 function Layout() {
   return (
