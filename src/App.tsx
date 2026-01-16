@@ -1,10 +1,11 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 
-import Registration from './pages/Registration';
-import Login from './pages/Login';
 import Home from './pages/Home';
 import Layout from './components/Layout';
 import { ROUTES } from './constants/routes';
+import AuthPage from './pages/AuthPage';
+import LoginForm from './components/LoginForm';
+import RegisterForm from './components/RegisterForm';
 
 function App() {
   return (
@@ -12,8 +13,12 @@ function App() {
       <Route path={ROUTES.HOME} element={<Layout />}>
         <Route index element={<Home />} />
       </Route>
-      <Route path={ROUTES.REGISTER} element={<Registration />} />
-      <Route path={ROUTES.LOGIN} element={<Login />} />
+
+      <Route path={ROUTES.AUTH} element={<AuthPage />}>
+       <Route index element= {<Navigate to={ROUTES.LOGIN} />} />
+        <Route path={ROUTES.LOGIN} element={<LoginForm />} />
+        <Route path={ROUTES.REGISTER} element={<RegisterForm />} />
+      </Route>
     </Routes>
   );
 }
