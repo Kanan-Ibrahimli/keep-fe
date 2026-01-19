@@ -1,8 +1,9 @@
+import type { FC } from 'react';
 import { AppBar, Container, Toolbar, Typography } from '@mui/material';
 
 import { ThemeToggleButton } from './Button/ThemeToggleButton';
 
-export const Header = () => {
+export const Header: FC = () => {
   return (
     <AppBar position="static">
       <Container maxWidth="lg">

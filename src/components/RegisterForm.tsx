@@ -1,5 +1,6 @@
+import type { FC } from "react"
 
-const RegisterForm = () => {
+const RegisterForm: FC = () => {
   return (
     <div>RegisterForm</div>
   )

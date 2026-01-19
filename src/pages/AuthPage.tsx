@@ -2,14 +2,16 @@ import { Box, Grid, Stack, Tab, Tabs, Typography, Link } from '@mui/material';
 import EditNoteIcon from '@mui/icons-material/EditNote';
 import AccountCircleRoundedIcon from '@mui/icons-material/AccountCircleRounded';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import type { FC } from 'react';
 
 type AuthTab = 'login' | 'register';
 
 function getActiveTab(pathname: string): AuthTab {
-  return pathname.includes('/auth/register') ? 'register' : 'login';
+  const segment = pathname.split('/auth/')[1];
+  return segment === 'register' ? 'register' : 'login';
 }
 
-const AuthPage = () => {
+const AuthPage: FC = () => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
@@ -31,7 +33,7 @@ const AuthPage = () => {
           color: 'white',
         }}
       >
-        <Stack direction="row" spacing={1}>
+        <Stack direction="row" spacing={1} alignItems="center">
           <EditNoteIcon />
           <Typography variant="h5" fontWeight={'bold'}>
             MindKeep
@@ -79,7 +81,7 @@ const AuthPage = () => {
 
           <Typography
             variant="caption"
-            sx={{ color: 'grey.550', textAlign: 'center', mt: 3 }}
+            sx={{ color: 'text.secondary', textAlign: 'center', mt: 3 }}
           >
             By clicking continue, you agree to our{' '}
             <Link

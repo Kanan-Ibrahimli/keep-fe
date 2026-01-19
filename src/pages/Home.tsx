@@ -1,6 +1,7 @@
 import { Typography } from '@mui/material';
+import type { FC } from 'react';
 
-const Home = () => {
+const Home: FC = () => {
   return (
     <Typography>
       Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut ratione

@@ -1,6 +1,7 @@
+import type { FC } from 'react';
 import { Typography, Container } from '@mui/material';
 
-export const Footer = () => {
+export const Footer: FC= () => {
   return (
     <Container
       component="footer"

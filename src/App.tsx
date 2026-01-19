@@ -1,3 +1,4 @@
+import type { FC } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 
 import Home from './pages/Home';
@@ -7,7 +8,7 @@ import AuthPage from './pages/AuthPage';
 import LoginForm from './components/LoginForm';
 import RegisterForm from './components/RegisterForm';
 
-function App() {
+const App: FC = () => {
   return (
     <Routes>
       <Route path={ROUTES.HOME} element={<Layout />}>
