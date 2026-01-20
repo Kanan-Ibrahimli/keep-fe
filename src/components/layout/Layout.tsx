@@ -1,11 +1,10 @@
 import { Outlet } from 'react-router-dom';
 import { Container, Stack } from '@mui/material';
-import type { FC } from 'react';
 
 import { Header } from './Header';
 import { Footer } from './Footer';
 
-const Layout: FC = () => {
+const Layout = () => {
   return (
     <Stack sx={{ minHeight: '100vh' }}>
       <Header />

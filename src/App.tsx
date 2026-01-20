@@ -1,14 +1,13 @@
-import type { FC } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 
 import Home from './pages/Home';
-import Layout from './components/Layout';
+import Layout from './components/layout/Layout';
 import { ROUTES } from './constants/routes';
 import AuthPage from './pages/AuthPage';
-import LoginForm from './components/LoginForm';
-import RegisterForm from './components/RegisterForm';
+import LoginForm from './components/auth/LoginForm';
+import RegisterForm from './components/auth/RegisterForm';
 
-const App: FC = () => {
+const App = () => {
   return (
     <Routes>
       <Route path={ROUTES.HOME} element={<Layout />}>
@@ -16,12 +15,12 @@ const App: FC = () => {
       </Route>
 
       <Route path={ROUTES.AUTH} element={<AuthPage />}>
-       <Route index element= {<Navigate to={ROUTES.LOGIN} />} />
+        <Route index element={<Navigate to={ROUTES.LOGIN} />} />
         <Route path={ROUTES.LOGIN} element={<LoginForm />} />
         <Route path={ROUTES.REGISTER} element={<RegisterForm />} />
       </Route>
     </Routes>
   );
-}
+};
 
 export default App;

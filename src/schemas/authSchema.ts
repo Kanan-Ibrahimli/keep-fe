@@ -5,9 +5,8 @@ const passwordRegex = /^(?=.*[0-9])(?=.*[!@#$%^&*(),.?":{}|<>]).*$/;
 export const loginSchema = z.object({
   email: z.string().email('Enter a valid email'),
   password: z.string().min(6, 'Password must be at least 6 characters'),
-  remember: z.boolean()
+  remember: z.boolean(),
 });
-
 
 export const registerSchema = z
   .object({
@@ -15,10 +14,7 @@ export const registerSchema = z
       .string()
       .min(2, 'Name must be at least 2 characters')
       .max(50, 'Name is too long'),
-    email: z
-      .string()
-      .min(1, 'Email is required')
-      .email('Invalid email format'),
+    email: z.string().min(1, 'Email is required').email('Invalid email format'),
     password: z
       .string()
       .min(8, 'Password must be at least 8 characters')
