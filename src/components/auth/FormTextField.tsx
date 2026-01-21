@@ -1,21 +1,31 @@
 import { Controller } from 'react-hook-form';
 import { InputAdornment, Stack, TextField, Typography } from '@mui/material';
-import type { IFormField } from '../../types/Form';
 
-export const FormField = ({
+import type { ReactNode } from 'react';
+import type { Control, FieldValues, Path } from 'react-hook-form';
+
+interface FormTextFieldProps<TFormValues extends FieldValues> {
+  name: Path<TFormValues>;
+  control: Control<TFormValues>;
+  label: string;
+  placeholder: string;
+  type: string;
+  startIcon?: ReactNode;
+  endAdornment?: ReactNode;
+  labelRight?: ReactNode;
+}
+
+export const FormTextField= <TFormValues extends FieldValues>({
   name,
   control,
-  errors,
   label,
   placeholder,
   type,
   startIcon,
   endAdornment,
   labelRight,
-}: IFormField) => {
-  const Icon = startIcon;
-  const fieldError = errors[name]?.message;
-
+}: FormTextFieldProps<TFormValues>) => {
+  
   return (
     <Stack spacing={1}>
       <Stack direction="row" justifyContent="space-between" alignItems="center">
@@ -33,20 +43,18 @@ export const FormField = ({
       <Controller
         name={name}
         control={control}
-        render={({ field }) => (
+        render={({ field, fieldState }) => (
           <TextField
             {...field}
             fullWidth
             placeholder={placeholder}
             type={type}
-            error={!!fieldError}
-            helperText={fieldError}
+            error={!!fieldState.error}
+            helperText={fieldState.error?.message}
             slotProps={{
               input: {
                 startAdornment: startIcon ? (
-                  <InputAdornment position="start">
-                    <Icon fontSize="small" />
-                  </InputAdornment>
+                  <InputAdornment position="start">{startIcon}</InputAdornment>
                 ) : null,
                 endAdornment: endAdornment ? endAdornment : null,
               },

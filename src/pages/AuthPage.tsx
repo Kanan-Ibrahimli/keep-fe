@@ -3,9 +3,13 @@ import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Logo } from '../components/Logo';
 import { AuthContent } from '../components/auth/AuthContent';
 import { AuthLink } from '../components/auth/AuthLink';
-import { TABS } from '../constants/tabs';
 
 type AuthTab = 'login' | 'register';
+
+const TABS = [
+  { id: 0, value: 'login', label: 'Sign in' },
+  { id: 1, value: 'register', label: 'Create Account' },
+];
 
 function getActiveTab(pathname: string): AuthTab {
   const segment = pathname.split('/auth/')[1];

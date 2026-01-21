@@ -11,10 +11,28 @@ import { setToken } from '../../redux/authSlice';
 import { Alert, Button, Divider, Stack, Typography } from '@mui/material';
 import { PROVIDERS } from '../../constants/providers';
 import { SocialButton } from '../buttons/SocialButton';
-import { RememberMeField } from './RememberMeField';
-import { FIELDS } from '../../constants/fields';
-import { FormField } from './FormField';
+import { FormTextField } from './FormTextField';
 import { PasswordToggle } from './PasswordToggle';
+import MailOutlineIcon from '@mui/icons-material/MailOutline';
+import LockOutlineIcon from '@mui/icons-material/LockOutline';
+import { CheckboxFormField } from './CheckboxFormField';
+
+const FIELDS = [
+  {
+    name: 'email',
+    label: 'Email Address',
+    placeholder: 'name@example.com',
+    type: 'text',
+    startIcon: <MailOutlineIcon />,
+  },
+  {
+    name: 'password',
+    label: 'Password',
+    placeholder: '••••••••',
+    type: 'password',
+    startIcon: <LockOutlineIcon />,
+  },
+] as const;
 
 const LoginForm = () => {
   const dispatch = useDispatch();
@@ -22,7 +40,6 @@ const LoginForm = () => {
   const {
     control,
     handleSubmit,
-    formState: { errors },
   } = useForm<LoginFormValues>({
     defaultValues: {
       email: '',
@@ -75,16 +92,13 @@ const LoginForm = () => {
         onSubmit={handleSubmit(onSubmit)}
         noValidate
       >
-        {isError && <Alert severity="error">{error?.message}</Alert>}
-
         {FIELDS.map((f) => {
           const isPassword = f.name === 'password';
           return (
-            <FormField
+            <FormTextField
               key={f.name}
               name={f.name}
               control={control}
-              errors={errors}
               label={f.label}
               placeholder={f.placeholder}
               type={isPassword ? (showPassword ? 'text' : 'password') : f.type}
@@ -102,7 +116,11 @@ const LoginForm = () => {
           );
         })}
 
-        <RememberMeField control={control} />
+        <CheckboxFormField
+          name="remember"
+          control={control}
+          label="Keep me signed in for 30 days"
+        />
 
         <Button
           type="submit"
@@ -113,6 +131,8 @@ const LoginForm = () => {
         >
           Sign in
         </Button>
+
+        {isError && <Alert severity="error">{error?.message}</Alert>}
       </Stack>
     </Stack>
   );

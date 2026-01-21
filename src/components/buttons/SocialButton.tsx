@@ -1,7 +1,12 @@
 import { Button } from '@mui/material';
-import type { ISocialButton } from '../../types/Button';
 
-export const SocialButton = ({ icon: Icon, label, onClick }: ISocialButton) => {
+interface SocialButtonProps {
+  icon: React.ElementType;
+  label: string;
+  onClick?: () => void;
+}
+
+export const SocialButton = ({ icon: Icon, label, onClick }: SocialButtonProps) => {
   return (
     <Button
       fullWidth
