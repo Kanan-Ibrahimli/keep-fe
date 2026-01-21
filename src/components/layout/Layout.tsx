@@ -4,11 +4,9 @@ import { Container, Stack } from '@mui/material';
 import { Header } from './Header';
 import { Footer } from './Footer';
 
-function Layout() {
+const Layout = () => {
   return (
-    <Stack
-      sx={{ minHeight: '100vh' }}
-    >
+    <Stack sx={{ minHeight: '100vh' }}>
       <Header />
 
       <Container component="main" sx={{ flex: 1, py: 4 }} maxWidth="lg">
@@ -18,6 +16,6 @@ function Layout() {
       <Footer />
     </Stack>
   );
-}
+};
 
 export default Layout;

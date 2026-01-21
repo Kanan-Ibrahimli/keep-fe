@@ -1,6 +1,6 @@
 import { AppBar, Container, Toolbar, Typography } from '@mui/material';
 
-import { ThemeToggleButton } from './Button/ThemeToggleButton';
+import { ThemeToggleButton } from '../buttons/ThemeToggleButton';
 
 export const Header = () => {
   return (
