@@ -9,7 +9,7 @@ import {
   registerSchema,
   type RegisterFormValues,
 } from '../../schemas/authSchema';
-import { setToken } from '../../redux/authSlice';
+import { setAuth } from '../../redux/authSlice';
 
 import { Alert, Button, Divider, Stack, Typography, Link } from '@mui/material';
 
@@ -24,6 +24,7 @@ import { PasswordToggle } from './PasswordToggle';
 import { registerRequest, type AuthResponse } from '../../lib/auth';
 import { setUserToken } from '../../lib/cookieService';
 import { ROUTES } from '../../constants/routes';
+import { getApiErrorMessage } from '../../lib/parseApiError';
 
 const FIELDS = [
   {
@@ -81,13 +82,15 @@ export default function RegisterForm() {
   } = useMutation({
     mutationFn: registerRequest,
     onSuccess: (res: AuthResponse) => {
-      console.log('Success', res);
       const token = res.data.token;
+      const user = res.data.user;
 
-      setUserToken(token);
-      dispatch(setToken(token));
+      if (token) {
+        setUserToken(token);
+        dispatch(setAuth({ token, user }));
 
-      navigate(ROUTES.CONTENT);
+        navigate(ROUTES.CONTENT);
+      }
     },
   });
 
@@ -178,7 +181,9 @@ export default function RegisterForm() {
           >
             Sign in
           </Link>
-          {isError && <Alert severity="error">{error?.message}</Alert>}
+          {isError && (
+            <Alert severity="error">{getApiErrorMessage(error)}</Alert>
+          )}
         </Typography>
       </Stack>
     </Stack>

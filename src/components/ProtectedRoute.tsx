@@ -1,23 +1,17 @@
 import { ROUTES } from '../constants/routes';
-import { useNavigate } from 'react-router-dom';
-import { useUserId } from '../hooks/useUserId';
-import { useEffect, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
+import { getUserToken } from '../lib/cookieService';
+import { Navigate } from 'react-router-dom';
 
 interface IProtectedRoute {
   children: ReactNode;
 }
 
 export const ProtectedRoute = ({ children }: IProtectedRoute) => {
-  const navigate = useNavigate();
-  const userId = useUserId();
+  const token = getUserToken();
 
-  useEffect(() => {
-    if (!userId) {
-      navigate(ROUTES.LOGIN);
-    }
-  }, [userId, navigate]);
-  if (!userId) {
-    return null;
+  if (!token) {
+    return <Navigate to={ROUTES.LOGIN} replace />;
   }
 
   return children;
