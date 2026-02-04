@@ -22,7 +22,6 @@ import { SocialButton } from '../buttons/SocialButton';
 import { FormTextField } from './FormTextField';
 import { PasswordToggle } from './PasswordToggle';
 import { registerRequest, type AuthResponse } from '../../lib/auth';
-import { setUserToken } from '../../lib/cookieService';
 import { ROUTES } from '../../constants/routes';
 import { getApiErrorMessage } from '../../lib/parseApiError';
 
@@ -86,7 +85,6 @@ export default function RegisterForm() {
       const user = res.data.user;
 
       if (token) {
-        setUserToken(token);
         dispatch(setAuth({ token, user }));
 
         navigate(ROUTES.CONTENT);

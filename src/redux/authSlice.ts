@@ -22,10 +22,6 @@ const authSlice = createSlice({
       state.user = action.payload.user;
       state.isAuthenticated = true;
     },
-    hydrateToken(state, action: PayloadAction<string | null>) {
-      state.token = action.payload;
-      state.isAuthenticated = !!action.payload;
-    },
     clearAuth(state) {
       state.token = null;
       state.user = null;
@@ -34,5 +30,5 @@ const authSlice = createSlice({
   },
 });
 
-export const { setAuth, hydrateToken, clearAuth } = authSlice.actions;
+export const { setAuth, clearAuth } = authSlice.actions;
 export default authSlice.reducer;

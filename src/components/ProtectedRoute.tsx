@@ -1,18 +1,11 @@
-import { ROUTES } from '../constants/routes';
-import { type ReactNode } from 'react';
-import { getUserToken } from '../lib/cookieService';
+import { useSelector } from 'react-redux';
 import { Navigate } from 'react-router-dom';
+import { ROUTES } from '../constants/routes';
 
-interface IProtectedRoute {
-  children: ReactNode;
-}
+export const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
+  const isAuthenticated = useSelector((s: any) => s.auth.isAuthenticated);
 
-export const ProtectedRoute = ({ children }: IProtectedRoute) => {
-  const token = getUserToken();
-
-  if (!token) {
-    return <Navigate to={ROUTES.LOGIN} replace />;
-  }
+  if (!isAuthenticated) return <Navigate to={ROUTES.LOGIN} replace />;
 
   return children;
 };

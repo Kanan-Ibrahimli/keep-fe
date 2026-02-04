@@ -17,7 +17,6 @@ import { PasswordToggle } from './PasswordToggle';
 import MailOutlineIcon from '@mui/icons-material/MailOutline';
 import LockOutlineIcon from '@mui/icons-material/LockOutline';
 import { CheckboxFormField } from './CheckboxFormField';
-import { setUserToken } from '../../lib/cookieService';
 import { ROUTES } from '../../constants/routes';
 import { getApiErrorMessage } from '../../lib/parseApiError';
 
@@ -63,7 +62,6 @@ const LoginForm = () => {
       const user = res.data.user;
 
       if (token) {
-        setUserToken(token);
         dispatch(setAuth({ token, user }));
 
         navigate(ROUTES.CONTENT);
