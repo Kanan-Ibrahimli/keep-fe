@@ -2,39 +2,39 @@ import type {
   LoginFormValues,
   RegisterFormValues,
 } from '../schemas/authSchema';
+import apiClient from './apiClient';
 
-export type Response = { token: string };
+export type AuthResponse = {
+  success: boolean;
+  data: {
+    token: string;
+    user: {
+      id: string;
+      name: string;
+      email: string;
+      created_at: string;
+    };
+  };
+};
 
 export const loginRequest = async (
   data: LoginFormValues
-): Promise<Response> => {
-  console.log('request to API', data);
+): Promise<AuthResponse> => {
+  const payload = { email: data.email, password: data.password };
 
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      if (data.email === 'error@test.com') {
-        reject(new Error('Api call error'));
-        return;
-      }
-
-      resolve({ token: '123' });
-    }, 2000);
-  });
+  const res = await apiClient.post<AuthResponse>('/auth/login', payload);
+  return res.data;
 };
 
 export const registerRequest = async (
   data: RegisterFormValues
-): Promise<Response> => {
-  console.log('register request to API', data);
+): Promise<AuthResponse> => {
+  const payload = {
+    name: data.name,
+    email: data.email,
+    password: data.password,
+  };
 
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      if (data.email === 'error@test.com') {
-        reject(new Error('Api call error'));
-        return;
-      }
-
-      resolve({ token: '123' });
-    }, 2000);
-  });
+  const res = await apiClient.post<AuthResponse>('/auth/register', payload);
+  return res.data;
 };

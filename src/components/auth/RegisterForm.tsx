@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 
 import {
   registerSchema,
@@ -20,7 +21,9 @@ import { PROVIDERS } from '../../constants/providers';
 import { SocialButton } from '../buttons/SocialButton';
 import { FormTextField } from './FormTextField';
 import { PasswordToggle } from './PasswordToggle';
-import { registerRequest } from '../../lib/auth';
+import { registerRequest, type AuthResponse } from '../../lib/auth';
+import { setUserToken } from '../../lib/cookieService';
+import { ROUTES } from '../../constants/routes';
 
 const FIELDS = [
   {
@@ -55,6 +58,7 @@ const FIELDS = [
 
 export default function RegisterForm() {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -76,10 +80,14 @@ export default function RegisterForm() {
     error,
   } = useMutation({
     mutationFn: registerRequest,
-    onSuccess: (data: { token: string }) => {
-      console.log('Success', data);
+    onSuccess: (res: AuthResponse) => {
+      console.log('Success', res);
+      const token = res.data.token;
 
-      dispatch(setToken(data.token));
+      setUserToken(token);
+      dispatch(setToken(token));
+
+      navigate(ROUTES.CONTENT);
     },
   });
 
