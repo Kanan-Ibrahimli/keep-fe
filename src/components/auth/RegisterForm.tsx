@@ -3,12 +3,13 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 
 import {
   registerSchema,
   type RegisterFormValues,
 } from '../../schemas/authSchema';
-import { setToken } from '../../redux/authSlice';
+import { setAuth } from '../../redux/authSlice';
 
 import { Alert, Button, Divider, Stack, Typography, Link } from '@mui/material';
 
@@ -20,7 +21,9 @@ import { PROVIDERS } from '../../constants/providers';
 import { SocialButton } from '../buttons/SocialButton';
 import { FormTextField } from './FormTextField';
 import { PasswordToggle } from './PasswordToggle';
-import { registerRequest } from '../../lib/auth';
+import { registerRequest, type AuthResponse } from '../../lib/auth';
+import { ROUTES } from '../../constants/routes';
+import { getApiErrorMessage } from '../../lib/parseApiError';
 
 const FIELDS = [
   {
@@ -55,6 +58,7 @@ const FIELDS = [
 
 export default function RegisterForm() {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -76,10 +80,15 @@ export default function RegisterForm() {
     error,
   } = useMutation({
     mutationFn: registerRequest,
-    onSuccess: (data: { token: string }) => {
-      console.log('Success', data);
+    onSuccess: (res: AuthResponse) => {
+      const token = res.data.token;
+      const user = res.data.user;
 
-      dispatch(setToken(data.token));
+      if (token) {
+        dispatch(setAuth({ token, user }));
+
+        navigate(ROUTES.CONTENT);
+      }
     },
   });
 
@@ -170,7 +179,9 @@ export default function RegisterForm() {
           >
             Sign in
           </Link>
-          {isError && <Alert severity="error">{error?.message}</Alert>}
+          {isError && (
+            <Alert severity="error">{getApiErrorMessage(error)}</Alert>
+          )}
         </Typography>
       </Stack>
     </Stack>
