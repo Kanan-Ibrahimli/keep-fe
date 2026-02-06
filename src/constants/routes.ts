@@ -3,5 +3,5 @@ export const ROUTES = {
   AUTH: '/auth',
   LOGIN: '/auth/login',
   REGISTER: '/auth/register',
-  CONTENT: '/content',
+  DASHBOARD: '/app',
 };

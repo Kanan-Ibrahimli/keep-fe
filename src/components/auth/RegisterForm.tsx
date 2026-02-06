@@ -87,7 +87,7 @@ export default function RegisterForm() {
       if (token) {
         dispatch(setAuth({ token, user }));
 
-        navigate(ROUTES.CONTENT);
+        navigate(ROUTES.DASHBOARD);
       }
     },
   });
