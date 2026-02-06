@@ -2,7 +2,6 @@ import LightbulbOutlinedIcon from '@mui/icons-material/LightbulbOutlined';
 import NotificationsOutlinedIcon from '@mui/icons-material/NotificationsOutlined';
 import ArchiveOutlinedIcon from '@mui/icons-material/ArchiveOutlined';
 import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined';
-import { useLocation, useNavigate } from 'react-router-dom';
 import {
   Drawer,
   List,
@@ -14,29 +13,36 @@ import {
 export const SidebarItems = [
   {
     label: 'Notes',
-    path: '/app',   
+    view: 'notes',   
     icon: LightbulbOutlinedIcon ,
   },
   {
     label: 'Reminders',
-    path: '/app/reminders',
+    view: 'reminders',
     icon: NotificationsOutlinedIcon,
   },
   {
     label: 'Archive',
-    path: '/app/archive',
+    view: 'archive',
     icon: ArchiveOutlinedIcon,
   },
   {
     label: 'Trash',
-    path: '/app/trash',
+    view: 'trash',
     icon: DeleteOutlineOutlinedIcon,
   },
 ];
 
-const Sidebar = ({ open }: { open: boolean }) => {
-  const location = useLocation();
-  const navigate = useNavigate();
+type SidebarProps = {
+  open: boolean;
+  activeView: string;
+};
+
+const Sidebar = ({ open, activeView }: SidebarProps) => {
+  const handleSelect = (view: string) => {
+    console.log('window-location', window.location);
+    window.location.hash = view;
+  }
 
   return (
     <Drawer
@@ -52,14 +58,14 @@ const Sidebar = ({ open }: { open: boolean }) => {
       }}
     >
       <List>
-        {SidebarItems.map(({ label, path, icon: Icon }) => {
-          const isActive = location.pathname === path;
+        {SidebarItems.map(({ label, view, icon: Icon }) => {
+          const isActive = activeView === view;
 
           return (
             <ListItemButton
               key={label}
               selected={isActive}
-              onClick={() => navigate(path)}
+              onClick={()=> handleSelect(view)}
               sx={{
                 borderRadius: '0 20px 20px 0',
                 mx: 1,
