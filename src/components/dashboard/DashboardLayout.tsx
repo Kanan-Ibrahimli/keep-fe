@@ -2,24 +2,33 @@ import { useLocation } from 'react-router-dom';
 import { Box, Stack } from '@mui/material';
 import Sidebar from './Sidebar';
 import DashboardHeader from './DashboardHeader';
-import {  useState } from 'react';
+import { useState } from 'react';
 import Notes from '../../pages/Notes';
 import Reminders from '../../pages/Reminders';
 import Archive from '../../pages/Archive';
 import Trash from '../../pages/Trash';
+import { useTheme, useMediaQuery } from '@mui/material';
+import { useEffect } from 'react';
 
 const SIDEBAR_STORAGE_KEY = 'keep.sidebar.open';
 
-const getInitialSidebarState = () => {
-  const saved = localStorage.getItem(SIDEBAR_STORAGE_KEY);
-  return saved === null ? true : saved === 'true';
-};
-
 const DashboardLayout = () => {
   const location = useLocation();
-  const [sidebarOpen, setSidebarOpen] = useState<boolean>(getInitialSidebarState);
-  console.log('location', location);
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  
   const activeView = location.hash.replace('#', '') || 'notes';
+  
+  const getInitialSidebarState = (isMobile: boolean) => {
+    if (isMobile) {
+      return false;
+    }
+    const saved = localStorage.getItem(SIDEBAR_STORAGE_KEY);
+    return saved === null ? true : saved === 'true';
+  };
+  const [sidebarOpen, setSidebarOpen] = useState<boolean>(() =>
+    getInitialSidebarState(isMobile)
+  );
 
   const handleToggleSidebar = () => {
     setSidebarOpen((prev) => {
@@ -27,12 +36,12 @@ const DashboardLayout = () => {
       localStorage.setItem(SIDEBAR_STORAGE_KEY, newState.toString());
       return newState;
     });
-  }
+  };
 
   const renderContent = () => {
     switch (activeView) {
       case 'reminders':
-       return <Reminders />;
+        return <Reminders />;
       case 'archive':
         return <Archive />;
       case 'trash':
@@ -40,20 +49,35 @@ const DashboardLayout = () => {
       default:
         return <Notes />;
     }
-  }
+  };
+
+  useEffect(() => {
+    if (isMobile) {
+      setSidebarOpen(false);
+    }
+  }, [isMobile]);
 
   return (
-    <Stack sx={{ minHeight: '100vh' }} >
-      <DashboardHeader onToggleSidebar={handleToggleSidebar} />
+    <Stack sx={{ minHeight: '100vh' }}>
+      <DashboardHeader
+        onToggleSidebar={handleToggleSidebar}
+        isMobile={isMobile}
+      />
 
       <Box sx={{ display: 'flex' }}>
-        <Sidebar open={sidebarOpen} activeView={activeView} />
+        <Sidebar
+          open={sidebarOpen}
+          activeView={activeView}
+          isMobile={isMobile}
+          onClose={() => setSidebarOpen(false)}
+        />
 
         <Box
           component="main"
-          sx={{ 
+          sx={{
             p: 3,
-            ml: sidebarOpen ? "240px" : "72px",
+            flexGrow: 1,
+            ml: isMobile ? 0 : sidebarOpen ? '240px' : '72px',
             transition: 'margin 0.3s ease',
           }}
         >

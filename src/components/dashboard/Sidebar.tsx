@@ -13,8 +13,8 @@ import {
 export const SidebarItems = [
   {
     label: 'Notes',
-    view: 'notes',   
-    icon: LightbulbOutlinedIcon ,
+    view: 'notes',
+    icon: LightbulbOutlinedIcon,
   },
   {
     label: 'Reminders',
@@ -36,17 +36,24 @@ export const SidebarItems = [
 type SidebarProps = {
   open: boolean;
   activeView: string;
+  isMobile: boolean;
+  onClose: () => void;
 };
 
-const Sidebar = ({ open, activeView }: SidebarProps) => {
+const Sidebar = ({ open, activeView, isMobile, onClose }: SidebarProps) => {
   const handleSelect = (view: string) => {
-    console.log('window-location', window.location);
     window.location.hash = view;
-  }
+
+    if (isMobile) {
+      onClose();
+    }
+  };
 
   return (
     <Drawer
-      variant="permanent"
+      variant={isMobile ? 'temporary' : 'permanent'}
+      open={isMobile ? open : true}
+      onClose={onClose}
       sx={{
         width: open ? 240 : 72,
         '& .MuiDrawer-paper': {
@@ -65,7 +72,7 @@ const Sidebar = ({ open, activeView }: SidebarProps) => {
             <ListItemButton
               key={label}
               selected={isActive}
-              onClick={()=> handleSelect(view)}
+              onClick={() => handleSelect(view)}
               sx={{
                 borderRadius: '0 20px 20px 0',
                 mx: 1,
