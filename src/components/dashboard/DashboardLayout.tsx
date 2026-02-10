@@ -11,14 +11,15 @@ import { useTheme, useMediaQuery } from '@mui/material';
 import { useEffect } from 'react';
 
 const SIDEBAR_STORAGE_KEY = 'keep.sidebar.open';
+type NotesLayout = 'list' | 'grid';
 
 const DashboardLayout = () => {
   const location = useLocation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-  
+
   const activeView = location.hash.replace('#', '') || 'notes';
-  
+
   const getInitialSidebarState = (isMobile: boolean) => {
     if (isMobile) {
       return false;
@@ -29,6 +30,12 @@ const DashboardLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(() =>
     getInitialSidebarState(isMobile)
   );
+
+  const [notesLayout, setNotesLayout] = useState<NotesLayout>('list');
+
+  const toggleNotesLayout = () => {
+    setNotesLayout((prev) => (prev === 'list' ? 'grid' : 'list'));
+  };
 
   const handleToggleSidebar = () => {
     setSidebarOpen((prev) => {
@@ -47,7 +54,7 @@ const DashboardLayout = () => {
       case 'trash':
         return <Trash />;
       default:
-        return <Notes />;
+        return <Notes layout={notesLayout} />;
     }
   };
 
@@ -62,6 +69,8 @@ const DashboardLayout = () => {
       <DashboardHeader
         onToggleSidebar={handleToggleSidebar}
         isMobile={isMobile}
+        onToggleNotesLayout={toggleNotesLayout}
+        notesLayout={notesLayout}
       />
 
       <Box sx={{ display: 'flex' }}>

@@ -12,6 +12,7 @@ import {
 import MenuIcon from '@mui/icons-material/Menu';
 import SearchIcon from '@mui/icons-material/Search';
 import RefreshIcon from '@mui/icons-material/Refresh';
+import ViewModuleOutlinedIcon from '@mui/icons-material/ViewModuleOutlined';
 import ViewAgendaOutlinedIcon from '@mui/icons-material/ViewAgendaOutlined';
 import { ThemeToggleButton } from '../buttons/ThemeToggleButton';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
@@ -20,10 +21,14 @@ import { useEffect, useState } from 'react';
 type DashboardHeaderProps = {
   onToggleSidebar: () => void;
   isMobile: boolean;
+  notesLayout: 'list' | 'grid';
+  onToggleNotesLayout: () => void;
 };
 const DashboardHeader = ({
   onToggleSidebar,
   isMobile,
+  notesLayout,
+  onToggleNotesLayout,
 }: DashboardHeaderProps) => {
   const [searchActive, setSearchActive] = useState(false);
 
@@ -104,8 +109,12 @@ const DashboardHeader = ({
 
             <ThemeToggleButton />
 
-            <IconButton>
-              <ViewAgendaOutlinedIcon />
+            <IconButton onClick={onToggleNotesLayout}>
+              {notesLayout === 'list' ? (
+                <ViewModuleOutlinedIcon />
+              ) : (
+                <ViewAgendaOutlinedIcon />
+              )}
             </IconButton>
 
             <Avatar sx={{ ml: 1 }}>P</Avatar>
