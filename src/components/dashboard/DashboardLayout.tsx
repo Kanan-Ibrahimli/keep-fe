@@ -9,16 +9,18 @@ import Archive from '../../pages/Archive';
 import Trash from '../../pages/Trash';
 import { useTheme, useMediaQuery } from '@mui/material';
 import { useEffect } from 'react';
+import type { NotesLayout } from '../../types/notes';
 
 const SIDEBAR_STORAGE_KEY = 'keep.sidebar.open';
+const NOTES_LAYOUT_STORAGE_KEY = 'keep.notes.layout';
 
 const DashboardLayout = () => {
   const location = useLocation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-  
+
   const activeView = location.hash.replace('#', '') || 'notes';
-  
+
   const getInitialSidebarState = (isMobile: boolean) => {
     if (isMobile) {
       return false;
@@ -26,9 +28,27 @@ const DashboardLayout = () => {
     const saved = localStorage.getItem(SIDEBAR_STORAGE_KEY);
     return saved === null ? true : saved === 'true';
   };
+
+  const getInitialLayout = (): NotesLayout => {
+    const saved = localStorage.getItem(NOTES_LAYOUT_STORAGE_KEY) as NotesLayout;
+    return saved || 'list';
+  };
+  
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(() =>
     getInitialSidebarState(isMobile)
   );
+
+  const [notesLayout, setNotesLayout] = useState<NotesLayout>(() =>
+    getInitialLayout()
+  );
+
+  const toggleNotesLayout = () => {
+    setNotesLayout((prev) => {
+      const newLayout = prev === 'list' ? 'grid' : 'list';
+      localStorage.setItem(NOTES_LAYOUT_STORAGE_KEY, newLayout);
+      return newLayout;
+    });
+  };
 
   const handleToggleSidebar = () => {
     setSidebarOpen((prev) => {
@@ -47,7 +67,7 @@ const DashboardLayout = () => {
       case 'trash':
         return <Trash />;
       default:
-        return <Notes />;
+        return <Notes layout={notesLayout} />;
     }
   };
 
@@ -62,9 +82,11 @@ const DashboardLayout = () => {
       <DashboardHeader
         onToggleSidebar={handleToggleSidebar}
         isMobile={isMobile}
+        onToggleNotesLayout={toggleNotesLayout}
+        notesLayout={notesLayout}
       />
 
-      <Box sx={{ display: 'flex' }}>
+      <Box sx={{ display: 'flex', mt: '64px' }}>
         <Sidebar
           open={sidebarOpen}
           activeView={activeView}
