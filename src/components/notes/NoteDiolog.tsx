@@ -16,7 +16,7 @@ type NoteDialogProps = {
 
 const NoteDialog = ({ note, onClose }: NoteDialogProps) => {
   return (
-    <Dialog open={!!note} onClose={onClose} fullWidth maxWidth="sm">
+    <Dialog open={!!note} onClose={onClose} fullWidth maxWidth="sm" transitionDuration={200}>
       <DialogTitle
         sx={{
           fontWeight: 600,

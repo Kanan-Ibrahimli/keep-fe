@@ -3,9 +3,10 @@ import { Paper, Typography } from '@mui/material';
 type NoteCardProps = {
   title: string;
   onClick?: () => void;
+  isSelected?: boolean;
 };
 
-const NoteCard = ({ title, onClick }: NoteCardProps) => {
+const NoteCard = ({ title, onClick, isSelected }: NoteCardProps) => {
   return (
     <Paper
       elevation={0}
@@ -16,6 +17,8 @@ const NoteCard = ({ title, onClick }: NoteCardProps) => {
         border: '1px solid',
         borderColor: 'divider',
         cursor: onClick ? 'pointer' : 'default',
+        visibility: isSelected ? 'hidden' : 'visible', 
+        transition: 'visibility 0s'
       }}
     >
       <Typography

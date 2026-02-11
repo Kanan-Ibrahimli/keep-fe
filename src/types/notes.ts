@@ -3,3 +3,4 @@ export type Note = {
   title: string;
 };
 
+export type NotesLayout = 'list' | 'grid';

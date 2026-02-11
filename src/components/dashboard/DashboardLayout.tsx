@@ -9,9 +9,10 @@ import Archive from '../../pages/Archive';
 import Trash from '../../pages/Trash';
 import { useTheme, useMediaQuery } from '@mui/material';
 import { useEffect } from 'react';
+import type { NotesLayout } from '../../types/notes';
 
 const SIDEBAR_STORAGE_KEY = 'keep.sidebar.open';
-type NotesLayout = 'list' | 'grid';
+const NOTES_LAYOUT_STORAGE_KEY = 'keep.notes.layout';
 
 const DashboardLayout = () => {
   const location = useLocation();
@@ -27,14 +28,25 @@ const DashboardLayout = () => {
     const saved = localStorage.getItem(SIDEBAR_STORAGE_KEY);
     return saved === null ? true : saved === 'true';
   };
+
+  const getInitialLayout = (): NotesLayout => {
+    const saved = localStorage.getItem(NOTES_LAYOUT_STORAGE_KEY);
+    return saved === 'grid' ? 'grid' : 'list';
+  };
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(() =>
     getInitialSidebarState(isMobile)
   );
 
-  const [notesLayout, setNotesLayout] = useState<NotesLayout>('list');
+  const [notesLayout, setNotesLayout] = useState<NotesLayout>(() =>
+    getInitialLayout()
+  );
 
   const toggleNotesLayout = () => {
-    setNotesLayout((prev) => (prev === 'list' ? 'grid' : 'list'));
+    setNotesLayout((prev) => {
+      const newLayout = prev === 'list' ? 'grid' : 'list';
+      localStorage.setItem(NOTES_LAYOUT_STORAGE_KEY, newLayout);
+      return newLayout;
+    });
   };
 
   const handleToggleSidebar = () => {
@@ -73,7 +85,7 @@ const DashboardLayout = () => {
         notesLayout={notesLayout}
       />
 
-      <Box sx={{ display: 'flex' }}>
+      <Box sx={{ display: 'flex', mt: '64px' }}>
         <Sidebar
           open={sidebarOpen}
           activeView={activeView}

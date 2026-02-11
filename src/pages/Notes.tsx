@@ -6,14 +6,15 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
+import { Masonry } from '@mui/lab';
 import AddIcon from '@mui/icons-material/Add';
 import { useState } from 'react';
 import NoteDialog from '../components/notes/NoteDiolog';
-import type { Note } from '../types/notes';
+import type { Note, NotesLayout } from '../types/notes';
 import NoteCard from '../components/notes/NoteCard';
 
 type NotesProps = {
-  layout: 'list' | 'grid';
+  layout: NotesLayout;
 };
 
 const Notes = ({ layout }: NotesProps) => {
@@ -64,41 +65,30 @@ const Notes = ({ layout }: NotesProps) => {
         </IconButton>
       </Stack>
 
-      <Box sx={{ mt: 3 }}>
+      <Box sx={{ mt: 3, display: 'flex', justifyContent: 'center' }}>
         {notes.length === 0 ? (
-          <Typography variant="body2" color="text.secondary" align="center">
+          <Typography variant="body2" color="text.secondary">
             No notes yet
           </Typography>
-        ) : layout === 'list' ? (
-          <Stack spacing={1.5} sx={{ alignItems: 'center' }}>
-            {notes.map((note) => (
-              <Box key={note.id} sx={{ width: '50%' }}>
-                <NoteCard
-                  title={note.title}
-                  onClick={() => setSelectedNote(note)}
-                />
-              </Box>
-            ))}
-          </Stack>
         ) : (
-          <Box
+          <Masonry
+            columns={layout === 'list' ? 1 : { sm: 2, md: 4 }}
+            spacing={2}
             sx={{
-              width: '100%',
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: 2,
-              justifyContent: 'flex-start',
+              width: layout === 'list' ? '50%' : '100%',
+              alignContent: 'center',
             }}
           >
             {notes.map((note) => (
-              <Box key={note.id} sx={{ width: 240 }}>
+              <Box key={note.id}>
                 <NoteCard
                   title={note.title}
                   onClick={() => setSelectedNote(note)}
+                  isSelected={selectedNote?.id === note.id}
                 />
               </Box>
             ))}
-          </Box>
+          </Masonry>
         )}
       </Box>
 
