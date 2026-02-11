@@ -30,9 +30,10 @@ const DashboardLayout = () => {
   };
 
   const getInitialLayout = (): NotesLayout => {
-    const saved = localStorage.getItem(NOTES_LAYOUT_STORAGE_KEY);
-    return saved === 'grid' ? 'grid' : 'list';
+    const saved = localStorage.getItem(NOTES_LAYOUT_STORAGE_KEY) as NotesLayout;
+    return saved || 'list';
   };
+  
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(() =>
     getInitialSidebarState(isMobile)
   );
