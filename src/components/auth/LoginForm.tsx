@@ -19,7 +19,6 @@ import LockOutlineIcon from '@mui/icons-material/LockOutline';
 import { CheckboxFormField } from './CheckboxFormField';
 import { ROUTES } from '../../constants/routes';
 import { getApiErrorMessage } from '../../lib/parseApiError';
-import { setUserToken } from '../../lib/cookieService';
 
 const FIELDS = [
   {
@@ -63,8 +62,6 @@ const LoginForm = () => {
       const user = res.data.user;
 
       if (token) {
-        setUserToken(token);
-
         dispatch(setAuth({ token, user }));
 
         navigate(ROUTES.DASHBOARD);

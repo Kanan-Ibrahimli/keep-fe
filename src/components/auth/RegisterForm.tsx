@@ -85,7 +85,6 @@ export default function RegisterForm() {
       const user = res.data.user;
 
       if (token) {
-        setUserToken(token);
         dispatch(setAuth({ token, user }));
 
         navigate(ROUTES.DASHBOARD);

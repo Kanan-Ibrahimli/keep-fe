@@ -25,9 +25,8 @@ const Notes = ({ layout }: NotesProps) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [selectedNote, setSelectedNote] = useState<Note | null>(null);
 
-  const { notesQuery, createMutation, deleteMutation, updateMutation } =
-    useNotes();
-  console.log(notesQuery.data);
+  const { notesQuery, createMutation } = useNotes();
+
   const notes = notesQuery.data || [];
 
   const handleAddNote = () => {
@@ -53,10 +52,6 @@ const Notes = ({ layout }: NotesProps) => {
     } else {
       setIsExpanded(false);
     }
-  };
-
-  const handleDelete = (id: string) => {
-    deleteMutation.mutate(id);
   };
 
   if (notesQuery.isLoading) return <Typography>Loading...</Typography>;
@@ -137,13 +132,11 @@ const Notes = ({ layout }: NotesProps) => {
             {notes.map((note) => (
               <Box key={note.id}>
                 <NoteCard
+                  id={note.id}
                   title={note.title}
                   content={note.content}
                   onClick={() => setSelectedNote(note)}
                   isSelected={selectedNote?.id === note.id}
-                  onDelete={() => {
-                    handleDelete(note.id);
-                  }}
                 />
               </Box>
             ))}
@@ -151,11 +144,9 @@ const Notes = ({ layout }: NotesProps) => {
         )}
       </Box>
 
-      <NoteDialog
-        note={selectedNote}
-        onClose={() => setSelectedNote(null)}
-        onUpdate={(id, payload) => updateMutation.mutate({ id, ...payload })}
-      />
+      {selectedNote && (
+        <NoteDialog note={selectedNote} onClose={() => setSelectedNote(null)} />
+      )}
     </Container>
   );
 };

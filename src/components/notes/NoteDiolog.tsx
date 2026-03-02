@@ -6,31 +6,33 @@ import {
   TextField,
   DialogActions,
 } from '@mui/material';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { Note } from '../../types/notes';
+import { useNotes } from '../../hooks/useNote';
 
 type NoteDialogProps = {
   note: Note | null;
   onClose: () => void;
-  onUpdate?: (id: string, payload: { title: string; content: string }) => void;
 };
 
-const NoteDialog = ({ note, onClose, onUpdate }: NoteDialogProps) => {
-  const [title, setTitle] = useState('');
-  const [content, setContent] = useState('');
+const NoteDialog = ({ note, onClose }: NoteDialogProps) => {
+  const [title, setTitle] = useState(note?.title || '');
+  const [content, setContent] = useState(note?.content || '');
 
-  useEffect(() => {
-    if (note) {
-      setTitle(note.title || '');
-      setContent(note.content || '');
-    }
-  }, [note]);
+  const { updateMutation } = useNotes();
 
   const handleSave = () => {
-    if (note) {
-      if (title !== note.title || content !== note.content) {
-        onUpdate?.(note.id, { title, content });
-      }
+    if (!note) return;
+
+    const trimmedTitle = title.trim();
+    const trimmedContent = content.trim();
+
+    if (trimmedTitle !== note.title || trimmedContent !== note.content) {
+      updateMutation.mutate({
+        id: note.id,
+        title: trimmedTitle,
+        content: trimmedContent,
+      });
     }
     onClose();
   };

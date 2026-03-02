@@ -1,21 +1,28 @@
 import { Box, IconButton, Paper, Typography } from '@mui/material';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import { useNotes } from '../../hooks/useNote';
 
 type NoteCardProps = {
-  title?: string; // Başlıq olmaya da bilər
+  id: string;
+  title?: string;
   content?: string;
   onClick?: () => void;
   isSelected?: boolean;
-  onDelete?: (e: React.MouseEvent) => void;
 };
 
 const NoteCard = ({
+  id,
   title,
   content,
   onClick,
   isSelected,
-  onDelete,
 }: NoteCardProps) => {
+  const { deleteMutation } = useNotes();
+
+  const handleDelete = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    deleteMutation.mutate(id);
+  };
   return (
     <Paper
       elevation={0}
@@ -52,10 +59,7 @@ const NoteCard = ({
       <IconButton
         className="delete-icon"
         size="small"
-        onClick={(e) => {
-          e.stopPropagation();
-          onDelete?.(e);
-        }}
+        onClick={handleDelete}
         sx={{
           position: 'absolute',
           bottom: 4,
