@@ -1,17 +1,19 @@
 import {
   Box,
   Container,
-  IconButton,
   Stack,
   TextField,
   Typography,
+  Button,
+  ClickAwayListener,
+  Paper,
 } from '@mui/material';
 import { Masonry } from '@mui/lab';
-import AddIcon from '@mui/icons-material/Add';
 import { useState } from 'react';
 import NoteDialog from '../components/notes/NoteDiolog';
 import type { Note, NotesLayout } from '../types/notes';
 import NoteCard from '../components/notes/NoteCard';
+import { useNotes } from '../hooks/useNote';
 
 type NotesProps = {
   layout: NotesLayout;
@@ -19,51 +21,104 @@ type NotesProps = {
 
 const Notes = ({ layout }: NotesProps) => {
   const [title, setTitle] = useState('');
-  const [notes, setNotes] = useState<Note[]>([]);
+  const [content, setContent] = useState('');
+  const [isExpanded, setIsExpanded] = useState(false);
   const [selectedNote, setSelectedNote] = useState<Note | null>(null);
 
-  const addNote = () => {
-    const trimmed = title.trim();
-    if (!trimmed) return;
-    setNotes((prev) => [
-      { id: Date.now().toString(), title: trimmed },
-      ...prev,
-    ]);
+  const { notesQuery, createMutation, deleteMutation, updateMutation } =
+    useNotes();
+  console.log(notesQuery.data);
+  const notes = notesQuery.data || [];
+
+  const handleAddNote = () => {
+    const trimmedTitle = title.trim();
+    const trimmedContent = content.trim();
+    if (!trimmedTitle || !trimmedContent) {
+      setIsExpanded(false);
+      return;
+    }
+    createMutation.mutate({
+      title: trimmedTitle,
+      content: trimmedContent,
+    });
+
     setTitle('');
+    setContent('');
+    setIsExpanded(false);
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter') {
-      addNote();
+  const handleClose = () => {
+    if (title.trim() || content.trim()) {
+      handleAddNote();
+    } else {
+      setIsExpanded(false);
     }
   };
 
+  const handleDelete = (id: string) => {
+    deleteMutation.mutate(id);
+  };
+
+  if (notesQuery.isLoading) return <Typography>Loading...</Typography>;
+
   return (
     <Container maxWidth="lg">
-      <Stack
-        direction="row"
-        spacing={1}
-        sx={{ justifyContent: 'center', mt: 2, position: 'relative' }}
-      >
-        <TextField
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder="Take a note..."
-          variant="outlined"
-          fullWidth
-          sx={{ width: '50%' }}
-          onKeyDown={handleKeyDown}
-        />
+      <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4, mb: 6 }}>
+        <ClickAwayListener onClickAway={() => isExpanded && handleClose()}>
+          <Paper
+            elevation={3}
+            sx={{
+              width: '100%',
+              maxWidth: 600,
+              p: 1,
+              borderRadius: 2,
+              border: '1px solid',
+              borderColor: 'divider',
+            }}
+          >
+            <Stack spacing={1}>
+              {isExpanded && (
+                <TextField
+                  placeholder="Title"
+                  variant="standard"
+                  fullWidth
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  InputProps={{
+                    disableUnderline: true,
+                    sx: { fontWeight: 'bold', px: 1 },
+                  }}
+                />
+              )}
 
-        <IconButton
-          color="primary"
-          sx={{ position: 'absolute', right: '25%', top: '15%' }}
-          onClick={addNote}
-          disabled={!title.trim()}
-        >
-          <AddIcon fontSize="small" />
-        </IconButton>
-      </Stack>
+              <TextField
+                placeholder="Take a note..."
+                variant="standard"
+                multiline
+                fullWidth
+                onFocus={() => setIsExpanded(true)}
+                value={content}
+                onChange={(e) => setContent(e.target.value)}
+                InputProps={{ disableUnderline: true, sx: { px: 1 } }}
+              />
+
+              {isExpanded && (
+                <Box
+                  sx={{ display: 'flex', justifyContent: 'flex-end', mt: 1 }}
+                >
+                  <Button
+                    size="small"
+                    onClick={handleClose}
+                    sx={{ color: 'text.primary', fontWeight: 'bold' }}
+                  >
+                    Close
+                  </Button>
+                </Box>
+              )}
+            </Stack>
+          </Paper>
+        </ClickAwayListener>
+      </Box>
 
       <Box sx={{ mt: 3, display: 'flex', justifyContent: 'center' }}>
         {notes.length === 0 ? (
@@ -83,8 +138,12 @@ const Notes = ({ layout }: NotesProps) => {
               <Box key={note.id}>
                 <NoteCard
                   title={note.title}
+                  content={note.content}
                   onClick={() => setSelectedNote(note)}
                   isSelected={selectedNote?.id === note.id}
+                  onDelete={() => {
+                    handleDelete(note.id);
+                  }}
                 />
               </Box>
             ))}
@@ -92,7 +151,11 @@ const Notes = ({ layout }: NotesProps) => {
         )}
       </Box>
 
-      <NoteDialog note={selectedNote} onClose={() => setSelectedNote(null)} />
+      <NoteDialog
+        note={selectedNote}
+        onClose={() => setSelectedNote(null)}
+        onUpdate={(id, payload) => updateMutation.mutate({ id, ...payload })}
+      />
     </Container>
   );
 };
