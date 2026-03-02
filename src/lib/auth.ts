@@ -38,3 +38,4 @@ export const registerRequest = async (
   const res = await apiClient.post<AuthResponse>('/auth/register', payload);
   return res.data;
 };
+
