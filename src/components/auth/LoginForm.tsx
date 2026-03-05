@@ -58,12 +58,11 @@ const LoginForm = () => {
   } = useMutation({
     mutationFn: loginRequest,
     onSuccess: (res: AuthResponse) => {
-      const token = res.data.token;
+      const accessToken = res.data.accessToken;
       const user = res.data.user;
 
-      if (token) {
-        dispatch(setAuth({ token, user }));
-
+      if (accessToken) {
+        dispatch(setAuth({ token: accessToken, user }));
         navigate(ROUTES.DASHBOARD);
       }
     },
