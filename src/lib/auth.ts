@@ -17,19 +17,6 @@ export type AuthResponse = {
   };
 };
 
-export type RefreshResponse = {
-  success: boolean;
-  data: {
-    accessToken: string;
-    user: {
-      id: string;
-      name: string;
-      email: string;
-      created_at: string;
-    };
-  };
-};
-
 export const loginRequest = async (
   data: LoginFormValues
 ): Promise<AuthResponse> => {
@@ -50,8 +37,8 @@ export const registerRequest = async (
   return res.data;
 };
 
-export const refreshAccessToken = async (): Promise<RefreshResponse> => {
-  const res = await apiClient.post<RefreshResponse>('/auth/refresh');
+export const refreshAccessToken = async (): Promise<AuthResponse> => {
+  const res = await apiClient.post<AuthResponse>('/auth/refresh');
   return res.data;
 };
 
