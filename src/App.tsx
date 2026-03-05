@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
@@ -9,9 +11,26 @@ import LoginForm from './components/auth/LoginForm';
 import RegisterForm from './components/auth/RegisterForm';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import DashboardLayout from './components/dashboard/DashboardLayout';
-
+import { refreshAccessToken } from './lib/auth';
+import { setAuth, clearAuth } from './redux/authSlice';
 
 const App = () => {
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    const restoreSession = async () => {
+      try {
+        const res = await refreshAccessToken();
+        dispatch(setAuth({ token: res.data.accessToken, user: res.data.user }));
+        console.log(res.data)
+      } catch {
+        dispatch(clearAuth());
+      }
+    };
+
+    restoreSession();
+  }, [dispatch]);
+
   return (
     <Routes>
       <Route path={ROUTES.HOME} element={<Layout />}>
@@ -24,11 +43,16 @@ const App = () => {
         <Route path="register" element={<RegisterForm />} />
       </Route>
 
+      <Route
+        path="/app"
+        element={
+          <ProtectedRoute>
+            <DashboardLayout />
+          </ProtectedRoute>
+        }
+      />
 
-      <Route path='/app' element={<ProtectedRoute><DashboardLayout /></ProtectedRoute>} />
- 
       <Route path="*" element={<NotFound />} />
-
     </Routes>
   );
 };
